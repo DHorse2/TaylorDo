@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0",
+  "command": "Get-WebResearchPageData",
+  "profile": "Generic",
+  "pageCaptureKeySha256": "5e114311a47beec47269b0c15ac48206cf8a74a56862e033fe0b7899fff53d6b",
+  "pageArchivePath": "data/dict/MySql/EntityDatabase/imports/2026-08-16-feedspot-hard-drive-forums/forums/009-western-digital-community-external-drives/page.html",
+  "extractedAt": "2026-08-17T00:25:56.5888949+00:00",
+  "linkCount": 0,
+  "contactPointCount": 6,
+  "discoveredResourceCount": 0,
+  "links": [],
+  "contactPoints": [
+    {
+      "contactType": "social",
+      "contactValue": "https://www.instagram.com/westerndigital/",
+      "contactValueSha256": "ea3727013f19da509b202cceecb415670e10773066854d3c595197d99342bf50",
+      "sourceContext": "",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "contactType": "social",
+      "contactValue": "https://www.linkedin.com/company/western-digital",
+      "contactValueSha256": "d02d28ba84f2dfecf6befa5bcb3d6a68862d8dcabbb33b194ab1505cef7bc611",
+      "sourceContext": "",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "contactType": "social",
+      "contactValue": "https://twitter.com/westerndigital",
+      "contactValueSha256": "507171e0a5a481b34c5af96d1be366541623e9c544f53001c4cc270e2003b90b",
+      "sourceContext": "",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "contactType": "social",
+      "contactValue": "https://www.facebook.com/WesternDigitalCorporation",
+      "contactValueSha256": "4f0329bd3544714b1cc484fd0f3db09910171a8673f3e4e1920bc395b95f9c80",
+      "sourceContext": "",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "contactType": "social",
+      "contactValue": "https://www.youtube.com/channel/UCQpijqbZeCM3zLew0ZwiX4A",
+      "contactValueSha256": "a03c9eee4165f2e5331d886444ff1034d7bc0e1ab70ca1a467a72e149f7ff56e",
+      "sourceContext": "",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "contactType": "phone",
+      "contactValue": "+1 (800) 275-4932",
+      "contactValueSha256": "d371f3a0e893f950a15f19f80e717891592af177b897dfd16cebeeffcf81f0ef",
+      "sourceContext": "+1 (800) 275-4932",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "discoveredResources": []
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "command": "Save-WebResearchPage",
+  "resource": {
+    "resourceType": "forum",
+    "name": "Recovery Force Forums",
+    "canonicalUrl": "https://www.recoveryforce.com/forums/",
+    "canonicalUrlSha256": "f4723b2e917b124cfa39933a5dce3027a882af16243ed0646bf33d5b64153592",
+    "domainName": "www.recoveryforce.com",
+    "prospectingStatus": "unreviewed",
+    "tags": [
+      "forum",
+      "hard-drive",
+      "prospecting",
+      "research",
+      "storage"
+    ]
+  },
+  "discovery": {
+    "sourceUrl": "https://forums.feedspot.com/hard_drive_forums/",
+    "sourceTitle": "Top Hard Drive Forums - Feedspot",
+    "sourceRank": 4,
+    "sourceExternalId": "5537868"
+  },
+  "page": {
+    "requestedUrl": "https://www.recoveryforce.com/forums/",
+    "requestedUrlSha256": "f4723b2e917b124cfa39933a5dce3027a882af16243ed0646bf33d5b64153592",
+    "finalUrl": "https://forums.recoveryforce.com/",
+    "captureKeySha256": "481084346f06ddd8651ca37ef741c609605ed8516402b96b29c7f01bbadb6004",
+    "archivePath": "data/dict/MySql/EntityDatabase/imports/2026-08-16-feedspot-hard-drive-forums/forums/004-recovery-force-forums/page.html",
+    "archivePathSha256": "71b35e1054055d86487916eb5e06a173dbef754d1d02bf9877bb57c7abd6a340",
+    "fetchStatus": "downloaded",
+    "httpStatus": 403,
+    "contentType": "text/html; charset=iso-8859-1",
+    "contentBytes": 358,
+    "contentSha256": "415ff807abb2fd49ce840d67bf14cb4d647e78afa9ab115c2b2dd8c8614928dd",
+    "capturedAt": "2026-08-17T00:21:08.3488917+00:00",
+    "downloadedAt": "2026-08-17T00:21:10.1292806+00:00",
+    "fetchError": "HTTP 403 Forbidden"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "command": "Save-WebResearchPage",
+  "resource": {
+    "resourceType": "forum",
+    "name": "Spiceworks Community » Seagate",
+    "canonicalUrl": "https://community.spiceworks.com/hardware/seagate",
+    "canonicalUrlSha256": "5dd9190f9ea6c9a1230c60b613d56b6bd5c577bb27d85018868fdbd396d903d8",
+    "domainName": "community.spiceworks.com",
+    "prospectingStatus": "unreviewed",
+    "tags": [
+      "forum",
+      "hard-drive",
+      "prospecting",
+      "research",
+      "storage"
+    ]
+  },
+  "discovery": {
+    "sourceUrl": "https://forums.feedspot.com/hard_drive_forums/",
+    "sourceTitle": "Top Hard Drive Forums - Feedspot",
+    "sourceRank": 7,
+    "sourceExternalId": "5537867"
+  },
+  "page": {
+    "requestedUrl": "https://community.spiceworks.com/hardware/seagate",
+    "requestedUrlSha256": "5dd9190f9ea6c9a1230c60b613d56b6bd5c577bb27d85018868fdbd396d903d8",
+    "finalUrl": "https://community.spiceworks.com/tag/seagate-hardware/319",
+    "captureKeySha256": "ec98d165f36b25b1bcaf6f07ed03b696c3d786ac74c4f99a7f8e17d1d743d903",
+    "archivePath": "data/dict/MySql/EntityDatabase/imports/2026-08-16-feedspot-hard-drive-forums/forums/007-spiceworks-community-seagate/page.html",
+    "archivePathSha256": "d660059feca87c4e6cb951defe474ea5f0afb52bd8f30a0e294e3a290c9ae625",
+    "fetchStatus": "downloaded",
+    "httpStatus": 200,
+    "contentType": "text/html; charset=utf-8",
+    "contentBytes": 120392,
+    "contentSha256": "aa490c1342dfde4a70b5d7900fa80120e6bf7530a1a346957f81393803e0a60f",
+    "capturedAt": "2026-08-17T00:21:10.6212930+00:00",
+    "downloadedAt": "2026-08-17T00:21:11.0241611+00:00",
+    "fetchError": null
+  }
+}

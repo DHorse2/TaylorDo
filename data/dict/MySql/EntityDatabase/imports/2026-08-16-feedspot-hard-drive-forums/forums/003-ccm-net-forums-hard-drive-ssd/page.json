@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "command": "Save-WebResearchPage",
+  "resource": {
+    "resourceType": "forum",
+    "name": "CCM Net Forums » Hard Drive & SSD",
+    "canonicalUrl": "https://ccm.net/forum/hard-drive-ssd-123",
+    "canonicalUrlSha256": "ac91a585740f348096e3ede5f881fcb252419e7a03361bac0463d98a86ec6aba",
+    "domainName": "ccm.net",
+    "prospectingStatus": "unreviewed",
+    "tags": [
+      "forum",
+      "hard-drive",
+      "prospecting",
+      "research",
+      "storage"
+    ]
+  },
+  "discovery": {
+    "sourceUrl": "https://forums.feedspot.com/hard_drive_forums/",
+    "sourceTitle": "Top Hard Drive Forums - Feedspot",
+    "sourceRank": 3,
+    "sourceExternalId": "5537866"
+  },
+  "page": {
+    "requestedUrl": "https://ccm.net/forum/hard-drive-ssd-123",
+    "requestedUrlSha256": "ac91a585740f348096e3ede5f881fcb252419e7a03361bac0463d98a86ec6aba",
+    "finalUrl": "https://ccm.net/forum/hard-drive-ssd-123",
+    "captureKeySha256": "7c86bd0822b986320267329b2347907e99d565f8d68033752d32dd3985585800",
+    "archivePath": "data/dict/MySql/EntityDatabase/imports/2026-08-16-feedspot-hard-drive-forums/forums/003-ccm-net-forums-hard-drive-ssd/page.html",
+    "archivePathSha256": "dfededb10374bcc966d9085631a081e707cf530ecba5c5e6558906c4d331ff86",
+    "fetchStatus": "downloaded",
+    "httpStatus": 200,
+    "contentType": "text/html; charset=UTF-8",
+    "contentBytes": 205907,
+    "contentSha256": "fbfaf3269b4166a5609e644f0a5fc37364ace4cb91ff8ed6c28112eb3b597a05",
+    "capturedAt": "2026-08-17T00:21:07.3415512+00:00",
+    "downloadedAt": "2026-08-17T00:21:08.2761234+00:00",
+    "fetchError": null
+  }
+}

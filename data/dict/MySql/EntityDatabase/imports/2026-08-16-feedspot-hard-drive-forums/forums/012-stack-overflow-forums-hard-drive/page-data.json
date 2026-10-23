@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "command": "Get-WebResearchPageData",
+  "profile": "Generic",
+  "pageCaptureKeySha256": "a053da0a8f502f1c4b5f14619d38fa13e5f587c8a39745d49031b59083947cb0",
+  "pageArchivePath": "data/dict/MySql/EntityDatabase/imports/2026-08-16-feedspot-hard-drive-forums/forums/012-stack-overflow-forums-hard-drive/page.html",
+  "extractedAt": "2026-08-17T00:25:56.8081238+00:00",
+  "linkCount": 0,
+  "contactPointCount": 0,
+  "discoveredResourceCount": 0,
+  "links": [],
+  "contactPoints": [],
+  "discoveredResources": []
+}

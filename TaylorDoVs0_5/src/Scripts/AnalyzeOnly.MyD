@@ -8,7 +8,26 @@ Description("Analyze only description")            // See the "Settings.MyD" fil
 
 SetVariable(RunDescription,"Analyze only")
 
-WhenFinished(exit)
+!include "..\Display\DisplaySetDateTimeCurrent.MyDc"!
+
+SetVariable(MftZone, "!DevWordCaps!")
+
+!include "..\Volume\VolumeStatisticsDetailGet.MyDc"!
+SetStatisticsWindowText("!VolumeStatisticsSummary!")
+
+# RunProgram("..\Commands\WriteDateTime.bat LastVolume")
+SetVariable(ZoneStepDescription,"!VolumeLabel! !VolumeDescription! !!StartedWord!!ColonWord! !DateNow! !TimeNow! !StartingWord! after !RunTimeNow!.")
+
+# Xinclude "..\Display\DisplaySetZoneStep.MyDc"X
+
+SetVariable(ZoneStepDescription,'!ZoneStepDescription!
+Analyzing Volume.
+')
+!include "..\Display\DisplaySetZoneStep.MyDc"!
+/* ------------------------- */
+
+
+# WhenFinished(exit)
 RememberUnmovables(no)
 
 #dgh@Z#  Writelogfile("MyDefrag.log","!Commandline!")
@@ -20,7 +39,30 @@ VolumeSelect
   CommandlineVolumes()
 VolumeActions
   #dgh@Z#  Appendlogfile("MyDefrag.log","LogAnalyzeOnly")
+  /* ------------------------- */
+  /* Volume Init */
+  SetVariable(VolumeLabel,			MountPoint)
+  !include "..\Volume\VolumeStatisticsDetailGet.MyDc"!
+  SetStatisticsWindowText("!VolumeStatisticsSummary!")
+  SetVariable(ZoneStepDescription,	"!VolumeStartDescription!")
+  SetVariable(ZoneStepDescription,	"!AnalyzeWordCaps!")
+  !include "..\Display\DisplaySetZoneStep.MyDc"!
+
+  !include "..\Volume\VolumeWhenStarted.MyDc"!
   Pause()
+  /* ------------------------- */
+  /* Volume End */
+  !include "..\Volume\VolumeWhenFinished.MyDc"!
+
 VolumeEnd
 
 #dgh@Z#  Appendlogfile("MyDefrag.log","LogFooter")
+/* ------------------------- */
+#dgh@Z#  Appendlogfile("!LogFileName!", "!PeriodWord!")
+!include "..\Display\DisplaySetDateTimeCurrent.MyDc"!
+SetVariable(ZoneStepDescription,"!Description! !ComplexWordCaps! !VolumeWordCaps! !EndWord!!ColonWord! !DateNow! !TimeNow! !RunTimeNow!.")
+!include "..\Display\BannerDescriptionSet.MyDc"!
+#dgh@Z#  Appendlogfile("!LogFileName!", "!PeriodWord!")
+
+/* ------------------------- */
+# End. ;-) (Return to caller lovely nubes, only MyD's get executed.)

@@ -38,5 +38,34 @@
     "search.useParentIgnoreFiles": true,
     "function-explorer.hideFolders": false,
     "mydfrg.hoverEnabled": true,
-    "mydfrg.wordPredictionEnabled": true
+    "mydfrg.wordPredictionEnabled": false,
+    "database-client.database": {
+        "mdmdefrag-local-mysql": {
+            "name": "MdmDefrag Local MySQL",
+            "host": "127.0.0.1",
+            "port": 3306,
+            "user": "root",
+            "dbType": "MySQL",
+            "group": "MdmDefrag",
+            "savePassword": "Never",
+            "readonly": false,
+            "useSSL": false,
+            "advance": {
+                "idleConfig": {
+                    "enable": true
+                },
+                "hideSystemSchema": true,
+                "groupingTables": false,
+                "loadMetaDataWhenExpandTreeView": true
+            },
+            "treeFeatures": [],
+            "usingSSH": false,
+            "useSocksProxy": false,
+            "useHTTPProxy": false,
+            "fs": {
+                "encoding": "utf8",
+                "showHidden": true
+            }
+        }
+    }
 }

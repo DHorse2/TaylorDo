@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "command": "Get-WebResearchPageData",
+  "profile": "Generic",
+  "pageCaptureKeySha256": "59bb61eea3a195f3bf32fad57fbf6c90cb6fbb4b211ef675e198ce6a3caac69f",
+  "pageArchivePath": "data/dict/MySql/EntityDatabase/imports/2026-08-16-feedspot-hard-drive-forums/forums/001-hdd-guru-forums/page.html",
+  "extractedAt": "2026-08-17T00:25:55.5895447+00:00",
+  "linkCount": 0,
+  "contactPointCount": 0,
+  "discoveredResourceCount": 0,
+  "links": [],
+  "contactPoints": [],
+  "discoveredResources": []
+}

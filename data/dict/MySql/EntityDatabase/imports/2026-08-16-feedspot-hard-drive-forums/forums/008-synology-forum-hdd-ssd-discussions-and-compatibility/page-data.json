@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0",
+  "command": "Get-WebResearchPageData",
+  "profile": "Generic",
+  "pageCaptureKeySha256": "b0aaa97f243e636273af4ff3b439fb68c4133025308ea617e47358fedd5682fe",
+  "pageArchivePath": "data/dict/MySql/EntityDatabase/imports/2026-08-16-feedspot-hard-drive-forums/forums/008-synology-forum-hdd-ssd-discussions-and-compatibility/page.html",
+  "extractedAt": "2026-08-17T00:25:56.3499835+00:00",
+  "linkCount": 0,
+  "contactPointCount": 5,
+  "discoveredResourceCount": 0,
+  "links": [],
+  "contactPoints": [
+    {
+      "contactType": "social",
+      "contactValue": "https://www.facebook.com/synoforumFB",
+      "contactValueSha256": "34750624778212120801e19aa982749242466dd8ae64660723d5dc7cc6d130ca",
+      "sourceContext": "",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "contactType": "social",
+      "contactValue": "https://twitter.com/SynoForum_com",
+      "contactValueSha256": "f1e887947ebf6080d404e5c13a403569c75593ee30e0255e2581c8a05fa1e0a7",
+      "sourceContext": "",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "contactType": "social",
+      "contactValue": "https://www.linkedin.com/in/synoforum",
+      "contactValueSha256": "0a845a2912b2e9d4e0da1f36a30384f1f7e00ba7f4e81fc393346d97cba9365f",
+      "sourceContext": "",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "contactType": "social",
+      "contactValue": "https://mastodon.social/@synoforum",
+      "contactValueSha256": "533449988723dc98db616b1b5698e28cb72f1a9e5c3211c71e510d44cb406cc5",
+      "sourceContext": "",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "contactType": "social",
+      "contactValue": "https://www.facebook.com/synoforumFB/",
+      "contactValueSha256": "09d4274e4a7add61fbfb346bd18a987d642a611f8587a8358ea65415c3ac9787",
+      "sourceContext": "",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "discoveredResources": []
+}

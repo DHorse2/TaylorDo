@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0",
+  "command": "Get-WebResearchPageData",
+  "profile": "FeedspotForumList",
+  "pageCaptureKeySha256": "e2b8fff26e69cf7ddd6637db2cfe41e5c4cac36d66c823234de06e0e3ebdc85e",
+  "pageArchivePath": "data/dict/MySql/EntityDatabase/imports/2026-08-16-feedspot-hard-drive-forums/source/page.html",
+  "extractedAt": "2026-08-17T00:25:55.4678217+00:00",
+  "linkCount": 0,
+  "contactPointCount": 5,
+  "discoveredResourceCount": 12,
+  "links": [],
+  "contactPoints": [
+    {
+      "contactType": "social",
+      "contactValue": "https://www.twitter.com/_feedspot",
+      "contactValueSha256": "3ceb25fbf2c4f2a6956158f9ddbe6f23686297f0515c1f9487d392daaed856bb",
+      "sourceContext": "",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "contactType": "social",
+      "contactValue": "https://www.facebook.com/Feedspot",
+      "contactValueSha256": "205717b9bde592ad71e949ebfcd40deb90a3ca229950bd2803b8916bf9823d45",
+      "sourceContext": "",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "contactType": "social",
+      "contactValue": "https://www.instagram.com/feedspotdotcom/",
+      "contactValueSha256": "2891d2f681dd2ff7e759eef9ad74dd81dd7a59c1614d1e1d68a9a2d1486eb7b0",
+      "sourceContext": "",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "contactType": "social",
+      "contactValue": "https://www.youtube.com/@FeedSpotOfficial",
+      "contactValueSha256": "ac2251a9c8098627678318c300b96266aed31f90937a777579dc58fa9a9627f7",
+      "sourceContext": "",
+      "reviewStatus": "unreviewed"
+    },
+    {
+      "contactType": "email",
+      "contactValue": "anuj@feedspot.com",
+      "contactValueSha256": "fcd789cac35956268cf899ae5317a8cc21d08daab73bcfb2fe90dc87eda7d517",
+      "sourceContext": "Email us",
+      "reviewStatus": "unreviewed"
+    }
+  ],
+  "discoveredResources": [
+    {
+      "rank": 1,
+      "externalId": "5484606",
+      "resourceType": "forum",
+      "name": "HDD Guru Forums",
+      "url": "https://forum.hddguru.com/",
+      "description": "The HDD Guru forum brings people together to learn from and connect over their shared interest in data recovery and HDD repair. Have an in-depth debate on technology research & developments, know about the tools for hard drive diagnostics, repair, & data recovery, and get related guides & manuals."
+    },
+    {
+      "rank": 2,
+      "externalId": "5537860",
+      "resourceType": "forum",
+      "name": "Data Recovery Forum » Hard Drive Data Recovery",
+      "url": "https://www.data-medics.com/forum/forums/hard-drive-data-recovery.5/",
+      "description": "Visit here for safe and secure data recovery services. Take part in discussions related to hard drive data recovery, PCB repair, replacement, and more. Learn to recover data from Western Digital Hard Drives, requests for specific HDD resources, and get guides on manually cleaning and aligning misaligned platters."
+    },
+    {
+      "rank": 3,
+      "externalId": "5537866",
+      "resourceType": "forum",
+      "name": "CCM Net Forums » Hard Drive & SSD",
+      "url": "https://ccm.net/forum/hard-drive-ssd-123",
+      "description": "This is a place to discuss all things related to hard drives and SSD, including their performance, maintenance, troubleshooting, and other related topics. Discuss related issues, feel free to ask for help, and find helpful tips and tricks."
+    },
+    {
+      "rank": 4,
+      "externalId": "5537868",
+      "resourceType": "forum",
+      "name": "Recovery Force Forums",
+      "url": "https://www.recoveryforce.com/forums/",
+      "description": "The Recovery Force Forum is an online community where people can meet and discuss data recovery topics and share information and experiences related to data loss, data recovery tools, and techniques for recovering data from various types of storage devices."
+    },
+    {
+      "rank": 5,
+      "externalId": "5537861",
+      "resourceType": "forum",
+      "name": "Tech Support Forum » Hard Drive Support",
+      "url": "https://www.techsupportforum.com/forums/hard-drive-support.16/",
+      "description": "Tech Support Forum is the friendliest hard drive support community on the internet. Come join the discussion on hard drives including western digital, Seagate, Maxtor, Toshiba, and all SSDs, talk about security, and read news, reviews, and more."
+    },
+    {
+      "rank": 6,
+      "externalId": "5537865",
+      "resourceType": "forum",
+      "name": "Overclockers UK Forums » Storage Drives",
+      "url": "https://forums.overclockers.co.uk/community/storage-drives.88/",
+      "description": "This category of the forum is a place to discuss all matters relating to hard disk drives and solid state drives, check out the OcUK Hard Drive Range, and talk about disk issues, MVME myths, patriot vs pny, one system vs direct storage games, or more."
+    },
+    {
+      "rank": 7,
+      "externalId": "5537867",
+      "resourceType": "forum",
+      "name": "Spiceworks Community » Seagate",
+      "url": "https://community.spiceworks.com/hardware/seagate",
+      "description": "Seagate Forum on Spiceworks is for IT pros working with Seagate hard drives, flash drives, and other data storage products, to ask and answer questions, discuss the latest products, and share ideas and knowledge. Spiceworks offers a global community where technology decision-makers connect, and make better decisions faster."
+    },
+    {
+      "rank": 8,
+      "externalId": "5537863",
+      "resourceType": "forum",
+      "name": "Synology Forum » HDD/SSD Discussions and Compatibility",
+      "url": "https://www.synoforum.com/forums/hdd-ssd-discussions-and-compatibility.88/",
+      "description": "Discuss what HDD or SSD will work the best with your NAS, including vendor-specific technologies and benchmarks, talk about the SDD sizes, and find simple and useful HDD guides here at Synology Forum, an online community focused on discussions related to NAS devices."
+    },
+    {
+      "rank": 9,
+      "externalId": "5537859",
+      "resourceType": "forum",
+      "name": "Western Digital Community » External Drives",
+      "url": "https://community.wd.com/c/wd-external-drives/5",
+      "description": "Welcome to the Western Digital Community, talk to one another about WD products and services. Ask questions on External Drives, post information, opinions, and tips, and swap ideas with other users."
+    },
+    {
+      "rank": 10,
+      "externalId": "5537862",
+      "resourceType": "forum",
+      "name": "Hard Disk Monitoring Forum",
+      "url": "https://www.hdsentinel.com/forum/viewforum.php?f=3",
+      "description": "The Hard Disk Monitoring Forum is an open place where computer users can discuss issues related to monitoring the performance of hard disk drives (HDDs) and solid-state drives (SSDs), get information on software tools, learn techniques for monitoring, and much more."
+    },
+    {
+      "rank": 11,
+      "externalId": "5537873",
+      "resourceType": "forum",
+      "name": "Reddit » Hard Drive",
+      "url": "https://www.reddit.com/r/harddrive/",
+      "description": "The Hard Drive community is a subreddit dedicated to sharing and discussing all things related to hard drives. Engage in discussions on the latest computer technology, share news and information about new hardware or software releases, and more."
+    },
+    {
+      "rank": 12,
+      "externalId": "5600282",
+      "resourceType": "forum",
+      "name": "Stack Overflow Forums » Hard Drive",
+      "url": "https://stackoverflow.com/questions/tagged/hard-drive",
+      "description": "Discuss Hard Drives in the Stack Overflow Forums. Ask questions about issues and how to troubleshoot them. Learn about disk partitioning, how to check the device power and more. Read and join the discussions like reading HDD SMART attributes using DeviceIoControl, see Disk Activity In Python, and how do you calculate slack space."
+    }
+  ]
+}

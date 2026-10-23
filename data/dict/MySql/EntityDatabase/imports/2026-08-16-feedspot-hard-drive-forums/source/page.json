@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "command": "Save-WebResearchPage",
+  "resource": {
+    "resourceType": "website",
+    "name": "Top Hard Drive Forums - Feedspot",
+    "canonicalUrl": "https://forums.feedspot.com/hard_drive_forums/",
+    "canonicalUrlSha256": "30d68164b3e06d70840360a656dd27ec8cc2ef56c5660aa312000bef66f7a778",
+    "domainName": "forums.feedspot.com",
+    "prospectingStatus": "unreviewed",
+    "tags": [
+      "research,prospecting,hard-drive,storage,forum-directory"
+    ]
+  },
+  "discovery": null,
+  "page": {
+    "requestedUrl": "https://forums.feedspot.com/hard_drive_forums/",
+    "requestedUrlSha256": "30d68164b3e06d70840360a656dd27ec8cc2ef56c5660aa312000bef66f7a778",
+    "finalUrl": "https://forums.feedspot.com/hard_drive_forums/",
+    "captureKeySha256": "e2b8fff26e69cf7ddd6637db2cfe41e5c4cac36d66c823234de06e0e3ebdc85e",
+    "archivePath": "data/dict/MySql/EntityDatabase/imports/2026-08-16-feedspot-hard-drive-forums/source/page.html",
+    "archivePathSha256": "c21c9305b4e35ceb3312d015a6dc529668fbe9017626aa3a6ea5ccbd0f75e1fa",
+    "fetchStatus": "downloaded",
+    "httpStatus": 200,
+    "contentType": "text/html; charset=UTF-8",
+    "contentBytes": 515932,
+    "contentSha256": "c5b1d20a79ba51bc42a8fa233f2e4921861fcecaa914e6a53e1b5f4d4af789b7",
+    "capturedAt": "2026-08-17T00:19:23.6016860+00:00",
+    "downloadedAt": "2026-08-17T00:19:24.0788302+00:00",
+    "fetchError": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0",
+  "command": "Get-WebResearchPageData",
+  "profile": "Generic",
+  "pageCaptureKeySha256": "f1bd735fc871fcbee28fffe5a1f4edb161c424c2bc95bb07aea9530fa8526425",
+  "pageArchivePath": "data/dict/MySql/EntityDatabase/imports/2026-08-16-feedspot-hard-drive-forums/forums/005-tech-support-forum-hard-drive-support/page.html",
+  "extractedAt": "2026-08-17T00:25:55.8600055+00:00",
+  "linkCount": 0,
+  "contactPointCount": 0,
+  "discoveredResourceCount": 0,
+  "links": [],
+  "contactPoints": [],
+  "discoveredResources": []
+}

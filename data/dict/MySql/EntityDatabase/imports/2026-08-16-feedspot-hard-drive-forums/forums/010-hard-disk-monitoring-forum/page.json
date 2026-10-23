@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "command": "Save-WebResearchPage",
+  "resource": {
+    "resourceType": "forum",
+    "name": "Hard Disk Monitoring Forum",
+    "canonicalUrl": "https://www.hdsentinel.com/forum/viewforum.php?f=3",
+    "canonicalUrlSha256": "d70030c9a1e4fd9e690ea14d6f42f4e89964a10bd63d6421cc3ba382beef6866",
+    "domainName": "www.hdsentinel.com",
+    "prospectingStatus": "unreviewed",
+    "tags": [
+      "forum",
+      "hard-drive",
+      "prospecting",
+      "research",
+      "storage"
+    ]
+  },
+  "discovery": {
+    "sourceUrl": "https://forums.feedspot.com/hard_drive_forums/",
+    "sourceTitle": "Top Hard Drive Forums - Feedspot",
+    "sourceRank": 10,
+    "sourceExternalId": "5537862"
+  },
+  "page": {
+    "requestedUrl": "https://www.hdsentinel.com/forum/viewforum.php?f=3",
+    "requestedUrlSha256": "d70030c9a1e4fd9e690ea14d6f42f4e89964a10bd63d6421cc3ba382beef6866",
+    "finalUrl": "https://www.hdsentinel.com/forum/viewforum.php?f=3",
+    "captureKeySha256": "df9c0c74dd4a865c6f823eceac67a5a4440b02e007bfc59c5c324118a82f4187",
+    "archivePath": "data/dict/MySql/EntityDatabase/imports/2026-08-16-feedspot-hard-drive-forums/forums/010-hard-disk-monitoring-forum/page.html",
+    "archivePathSha256": "bf3f836ec7083196c40344e0088bcb8dec6380f03989825c15abde24ae39cac4",
+    "fetchStatus": "downloaded",
+    "httpStatus": 403,
+    "contentType": "text/html; charset=UTF-8",
+    "contentBytes": 5514,
+    "contentSha256": "d238d8c49c03ed9b74ec62cc8cedbaa4326ccb7bcb92a24d5a3eb1a49a9c67e6",
+    "capturedAt": "2026-08-17T00:21:12.7613934+00:00",
+    "downloadedAt": "2026-08-17T00:21:13.3491197+00:00",
+    "fetchError": "HTTP 403 Forbidden"
+  }
+}

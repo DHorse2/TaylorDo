@@ -404,3 +404,30 @@ FodyWeavers.xsd
 # JetBrains Rider
 .idea/
 *.sln.iml
+
+# Local proprietary-work exclusions (2026-10-10)
+/runs/
+/.codex-remote-attachments/
+/.codex/sessions/
+/.codex/threads/
+[Tt]est[Rr]esults/
+*.log
+*.temp
+*.bak
+*.zip
+*.7z
+*.rar
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+*.p12
+*.key
+credentials.json
+secrets.json
+!credentials.example.json
+!secrets.example.json
+appsettings.*.local.json
+Thumbs.db
+Desktop.ini

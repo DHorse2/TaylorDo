@@ -90,7 +90,10 @@ Var /GLOBAL InstallMode ; "Full" or "Custom"
 Var NextButton
 
 SetCompressor lzma
-OutFile "..\..\..\Programs\TaylorDoSetup.exe"
+!ifndef TAYLORDO_INSTALLER_OUTFILE
+    !define TAYLORDO_INSTALLER_OUTFILE "..\..\..\Programs\TaylorDoSetup.exe"
+!endif
+OutFile "${TAYLORDO_INSTALLER_OUTFILE}"
 ;--------------- MUI - User Interface -----------------
 !define MUI_ICON "..\..\resources\Icons\Taylor_Icon_-_DonnaDubinsky.ico"
 !define MUI_UNICON "..\..\resources\Icons\Taylor_Icon_-_DonnaDubinsky.ico"
@@ -236,12 +239,7 @@ VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion" "4.0.1"
 LangString DESC_MyDefrag ${LANG_ENGLISH} "Required executable libraries. MyDefrag is freeware and a powerful script based defragmentation utility."
 LangString DESC_TaylorDoLibraries ${LANG_ENGLISH} "Required script libraries. This adds the 500 TaylorDo components used in building the standard and custom runs."
 LangString DESC_TaylorStartMenu ${LANG_ENGLISH} "You can add TaylorDo to the Start Menus. You can then selectively choose and set up optimization runs and observe their progress."
-
-;Assign language strings to sections
-!insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
-!insertmacro MUI_DESCRIPTION_TEXT ${MyDefrag} $(DESC_MyDefrag)
-!insertmacro MUI_DESCRIPTION_TEXT ${TaylorDoLibraries} $(DESC_TaylorDoLibraries)
-!insertmacro MUI_FUNCTION_DESCRIPTION_END
+LangString DESC_TaylorDoVm ${LANG_ENGLISH} "Optional TaylorDo Volume Management commands for backup, archive, verification, retention, and restore operations."
 
 ; ///////////////////////////////////////////////////////
 ; ///////////////// Functions ////////////////////////////
@@ -755,6 +753,24 @@ taylorDoEnd:
 SectionEnd
 
 ; ///////////////////////////////////////////////////////
+; ///////////////// Section Volume Management (Vm) //////
+
+Section /o "Volume Management (Vm)" TaylorDoVm
+    SetOutPath "$INSTDIR\apps\Vm"
+    SetOverwrite on
+    File /r /x "Tests" /x "*.zip" "..\..\..\..\apps\Vm\*.*"
+
+    nsExec::ExecToLog '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$INSTDIR\apps\Vm\Install-VolumeManagementCommands.ps1" -InstallRoot "$LOCALAPPDATA\TaylorDo\Vm\VolumeManagementCommands" -CommandDirectory "$LOCALAPPDATA\TaylorDo\bin"'
+    Pop $0
+    ${If} $0 != 0
+        MessageBox MB_ICONSTOP|MB_OK "TaylorDo Vm commands could not be installed. See the installation details for the command output."
+        Abort
+    ${EndIf}
+
+    WriteRegDWORD HKLM "Software\${PRODUCT_NAME}\Components" "Vm" 1
+SectionEnd
+
+; ///////////////////////////////////////////////////////
 ; ///////////////////// Startmenu ///////////////////////
 Section "Update Startmenu" TaylorStartMenu
     SectionIn 1 2
@@ -822,6 +838,14 @@ Section "Update Startmenu" TaylorStartMenu
 NoShortcuts:
 
 SectionEnd
+
+;Assign language strings to sections after their identifiers are defined.
+!insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
+!insertmacro MUI_DESCRIPTION_TEXT ${MyDefrag} $(DESC_MyDefrag)
+!insertmacro MUI_DESCRIPTION_TEXT ${TaylorDoLibraries} $(DESC_TaylorDoLibraries)
+!insertmacro MUI_DESCRIPTION_TEXT ${TaylorDoVm} $(DESC_TaylorDoVm)
+!insertmacro MUI_DESCRIPTION_TEXT ${TaylorStartMenu} $(DESC_TaylorStartMenu)
+!insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 ; ///////////////////////////////////////////////////////
 ; ///////////////// UNISTALL ///////////////////////////
@@ -909,6 +933,18 @@ unTaylorDo:
     DetailPrint " "
 ; nsExec::ExecToLog 'cmd /c "$INSTDIR\Commands\TaskScheduler\DoTaskEnableWindows.bat"'
 
+    ReadRegDWORD $0 HKLM "Software\${PRODUCT_NAME}\Components" "Vm"
+    ${If} $0 == 1
+        IfFileExists "$INSTDIR\apps\Vm\Uninstall-VolumeManagementCommands.ps1" 0 unTaylorDoVmDone
+        nsExec::ExecToLog '"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$INSTDIR\apps\Vm\Uninstall-VolumeManagementCommands.ps1" -InstallRoot "$LOCALAPPDATA\TaylorDo\Vm\VolumeManagementCommands" -CommandDirectory "$LOCALAPPDATA\TaylorDo\bin"'
+        Pop $1
+        ${If} $1 != 0
+            DetailPrint "Warning: TaylorDo Vm user commands could not be completely removed."
+        ${EndIf}
+    ${EndIf}
+unTaylorDoVmDone:
+    DeleteRegValue HKLM "Software\${PRODUCT_NAME}\Components" "Vm"
+
     DetailPrint " ------------------------------------------------------"
     DetailPrint "Cleaning up leftover folder..."
     RMDir /r "$INSTDIR"
@@ -916,7 +952,7 @@ unTaylorDo:
     ; Start Menu
 
     ; Registry
-    DetailPrint "Cleaning up Registry $PRODUCT_NAME..."
+    DetailPrint "Cleaning up Registry ${PRODUCT_NAME}..."
     DeleteRegKey /ifempty HKCU "Software\${PRODUCT_NAME}"
 
 SectionEnd

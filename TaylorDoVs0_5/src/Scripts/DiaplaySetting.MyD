@@ -21,7 +21,14 @@ Analyzing Volume.
 ')
 !include "..\Display\DisplaySetZoneStep.MyDc"!
 /* ------------------------- */
+  SetVariable(VolumeLabel,			MountPoint)
+  !include "..\Volume\VolumeStatisticsDetailGet.MyDc"!
+  SetStatisticsWindowText("!VolumeStatisticsSummary!")
+  SetVariable(ZoneStepDescription,	"!VolumeStartDescription!")
+  SetVariable(ZoneStepDescription,	"!AnalyzeWordCaps!")
+  !include "..\Display\DisplaySetZoneStep.MyDc"!
 
+  !include "..\Volume\VolumeWhenStarted.MyDc"!
 /* ------------------------- */
 #dgh@Z#  Appendlogfile("!LogFileName!", "!PeriodWord!")
 !include "..\Display\DisplaySetDateTimeCurrent.MyDc"!

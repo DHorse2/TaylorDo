@@ -40,6 +40,7 @@ $databaseRoot = Resolve-Path -LiteralPath (Join-Path $scriptRoot '..')
 $schemaRoot = Join-Path $databaseRoot 'schema'
 $createDatabaseScript = Join-Path $schemaRoot 'Create_Database.sql'
 $contactTableScript = Join-Path $schemaRoot 'Create_ContactTable.sql'
+$webResourceTableScript = Join-Path $schemaRoot 'Create_WebResourceTables.sql'
 
 # Runs a SQL file through the MySQL command line client.
 function Invoke-MySqlScript {
@@ -73,5 +74,6 @@ function Invoke-MySqlScript {
 
 Invoke-MySqlScript -ScriptPath $createDatabaseScript
 Invoke-MySqlScript -ScriptPath $contactTableScript -TargetDatabase $DatabaseName
+Invoke-MySqlScript -ScriptPath $webResourceTableScript -TargetDatabase $DatabaseName
 
 Write-Host "EntityDatabase bootstrap completed for database '$DatabaseName'."

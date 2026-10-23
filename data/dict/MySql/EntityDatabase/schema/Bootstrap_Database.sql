@@ -95,6 +95,12 @@ CREATE UNIQUE INDEX idx_contacts_external_unique
     ON contacts(external_id, source) WHERE deleted_at IS NULL AND external_id IS NOT NULL;
 
 -- =====================================================
+-- WEB RESOURCES FOR PROSPECTING AND RESEARCH
+-- =====================================================
+
+SOURCE Create_WebResourceTables.sql;
+
+-- =====================================================
 -- CONTACT GROUPS TABLE (for grouping related contacts)
 -- =====================================================
 CREATE TABLE IF NOT EXISTS contact_groups (

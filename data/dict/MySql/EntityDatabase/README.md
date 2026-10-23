@@ -21,4 +21,15 @@ MySQL database assets for the Global Entity Database.
 - Keep SQL source files in version control.
 - Keep generated dumps, backups, and exports out of version control.
 - Use numbered migration files for changes that should be applied in order.
+- Store canonical URL hashes as lowercase SHA-256 hex so long URLs can be indexed safely.
+- Keep downloaded page metadata in web_resource_pages; store page bodies as files and reference them with repository-relative paths.
 - Do not commit credentials or machine-specific connection strings.
+
+## Research imports
+
+The imports directory contains reproducible source manifests, generated SQL
+imports, and untrusted raw page captures. Never execute archived HTML.
+
+Create_WebResourceTables.sql defines forums, websites, page snapshots, extracted
+links, unreviewed contact points, tags, discovery provenance, and optional links
+back to contacts.
