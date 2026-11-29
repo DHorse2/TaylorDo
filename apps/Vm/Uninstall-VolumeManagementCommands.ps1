@@ -28,7 +28,9 @@ function Resolve-SafeRemovalPath {
 $resolvedInstallRoot = Resolve-SafeRemovalPath -Path $InstallRoot -Name 'install root'
 $resolvedCommandDirectory = Resolve-SafeRemovalPath -Path $CommandDirectory -Name 'command directory'
 $shimPath = Join-Path $resolvedCommandDirectory 'Start-Backup.cmd'
+$importShimPath = Join-Path $resolvedCommandDirectory 'vm-import.ps1'
 $removedShim = $false
+$removedImportShim = $false
 $removedInstallRoot = $false
 $userPathChanged = $false
 
@@ -39,6 +41,17 @@ if (Test-Path -LiteralPath $shimPath -PathType Leaf) {
     if ($ownedShim -and $PSCmdlet.ShouldProcess($shimPath, 'Remove TaylorDo Vm Start-Backup command shim')) {
         Remove-Item -LiteralPath $shimPath -Force
         $removedShim = $true
+    }
+}
+
+if (Test-Path -LiteralPath $importShimPath -PathType Leaf) {
+    $importShimText = Get-Content -LiteralPath $importShimPath -Raw
+    $installedImportPath = Join-Path $resolvedInstallRoot 'vm-import.ps1'
+    $ownedImportShim = $importShimText -match [regex]::Escape($installedImportPath)
+    if ($ownedImportShim -and
+        $PSCmdlet.ShouldProcess($importShimPath, 'Remove TaylorDo Vm import command shim')) {
+        Remove-Item -LiteralPath $importShimPath -Force
+        $removedImportShim = $true
     }
 }
 
@@ -77,6 +90,7 @@ if ((Test-Path -LiteralPath $resolvedCommandDirectory -PathType Container) -and
     InstallRoot        = $resolvedInstallRoot
     CommandDirectory   = $resolvedCommandDirectory
     RemovedShim        = $removedShim
+    RemovedImportShim  = $removedImportShim
     RemovedInstallRoot = $removedInstallRoot
     UserPathChanged    = $userPathChanged
 }

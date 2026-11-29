@@ -15,6 +15,7 @@ $requiredPaths = @(
     (Join-Path $sourceRoot 'Start-D-to-F-Backup.ps1'),
     (Join-Path $sourceRoot 'Start-D-to-G-Backup.ps1'),
     (Join-Path $sourceRoot 'Install-VolumeManagementCommands.ps1'),
+    (Join-Path $sourceRoot 'vm-import.ps1'),
     (Join-Path $sourceRoot 'VolumeManagement.psd1'),
     (Join-Path $sourceRoot 'VolumeManagement.psm1'),
     (Join-Path $sourceRoot 'VolumeManagement')
@@ -31,6 +32,7 @@ Copy-Item -LiteralPath (Join-Path $sourceRoot 'Start-Backup.ps1') -Destination $
 Copy-Item -LiteralPath (Join-Path $sourceRoot 'Start-D-to-F-Backup.ps1') -Destination $InstallRoot -Force
 Copy-Item -LiteralPath (Join-Path $sourceRoot 'Start-D-to-G-Backup.ps1') -Destination $InstallRoot -Force
 Copy-Item -LiteralPath (Join-Path $sourceRoot 'Install-VolumeManagementCommands.ps1') -Destination $InstallRoot -Force
+Copy-Item -LiteralPath (Join-Path $sourceRoot 'vm-import.ps1') -Destination $InstallRoot -Force
 Copy-Item -LiteralPath (Join-Path $sourceRoot 'VolumeManagement.psd1') -Destination $InstallRoot -Force
 Copy-Item -LiteralPath (Join-Path $sourceRoot 'VolumeManagement.psm1') -Destination $InstallRoot -Force
 Copy-Item -LiteralPath (Join-Path $sourceRoot 'VolumeManagement') -Destination $InstallRoot -Recurse -Force
@@ -49,6 +51,28 @@ exit /b %errorlevel%
 "@
 [IO.File]::WriteAllText($shimPath, $shimText, [Text.ASCIIEncoding]::new())
 
+$importShimPath = Join-Path $CommandDirectory 'vm-import.ps1'
+$installedImportPath = Join-Path $InstallRoot 'vm-import.ps1'
+$installedImportLiteral = $installedImportPath -replace "'", "''"
+$importShimText = @"
+[CmdletBinding()]
+param(
+    [switch]`$Force,
+    [switch]`$PassThru
+)
+
+Set-StrictMode -Version Latest
+`$ErrorActionPreference = 'Stop'
+
+`$importScriptPath = '$installedImportLiteral'
+if (-not (Test-Path -LiteralPath `$importScriptPath -PathType Leaf)) {
+    throw "Volume Management app importer was not found: `$importScriptPath"
+}
+
+& `$importScriptPath @PSBoundParameters
+"@
+[IO.File]::WriteAllText($importShimPath, $importShimText, [Text.UTF8Encoding]::new($false))
+
 $userPathSet = $false
 $pathEntries = @($env:Path -split ';' | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
 if (-not ($pathEntries | Where-Object { $_.TrimEnd('\') -ieq $CommandDirectory.TrimEnd('\') })) {
@@ -62,6 +86,8 @@ if (-not ($pathEntries | Where-Object { $_.TrimEnd('\') -ieq $CommandDirectory.T
 [pscustomobject]@{
     Command          = 'Start-Backup'
     Shim             = $shimPath
+    ImportCommand    = 'vm-import'
+    ImportShim       = $importShimPath
     InstallRoot      = $InstallRoot
     CommandDirectory = $CommandDirectory
     UserPathSet      = $userPathSet

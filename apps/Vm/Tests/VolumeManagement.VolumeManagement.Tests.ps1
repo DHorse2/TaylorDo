@@ -882,12 +882,26 @@ Describe 'VolumeManagement module' {
     It 'provides a user-level command installer' {
         $installerPath = Join-Path $PSScriptRoot '..\Install-VolumeManagementCommands.ps1'
         $installer = Get-Content -LiteralPath $installerPath -Raw
+        $appImporterPath = Join-Path $PSScriptRoot '..\vm-import.ps1'
+        $appImporter = Get-Content -LiteralPath $appImporterPath -Raw
 
         if ($installer -notmatch "SetEnvironmentVariable\('Path'.*'User'\)") {
             throw 'Installer should add the command directory to the user PATH.'
         }
         if ($installer -notmatch "'Start-Backup.cmd'") {
             throw 'Installer should create a Start-Backup command shim.'
+        }
+        if ($installer -notmatch "'vm-import.ps1'") {
+            throw 'Installer should create a vm-import command shim.'
+        }
+        if ($installer -notmatch 'installedImportPath') {
+            throw 'vm-import shim should delegate to the installed app importer.'
+        }
+        if (-not $appImporter.Contains("Join-Path `$PSScriptRoot 'VolumeManagement.psd1'")) {
+            throw 'The app importer should resolve the adjacent VolumeManagement module.'
+        }
+        if ($appImporter -notmatch 'Import-Module @importParameters') {
+            throw 'The app importer should load the VolumeManagement module.'
         }
         if ($installer -notmatch "TaylorDo\\Vm\\VolumeManagementCommands") {
             throw 'Installer should use the TaylorDo Vm current-user installation root.'
@@ -917,7 +931,10 @@ Describe 'VolumeManagement module' {
                 throw 'Isolated installation should not change the user PATH.'
             }
             $shimPath = Join-Path $commandDirectory 'Start-Backup.cmd'
+            $importShimPath = Join-Path $commandDirectory 'vm-import.ps1'
             $installedLauncher = Join-Path $installRoot 'Start-Backup.ps1'
+            $installedImportScript = Join-Path $installRoot 'vm-import.ps1'
+            $installedModuleManifest = Join-Path $installRoot 'VolumeManagement.psd1'
             if (-not (Test-Path -LiteralPath $installedLauncher -PathType Leaf)) {
                 throw 'Installed Start-Backup launcher is missing.'
             }
@@ -925,12 +942,40 @@ Describe 'VolumeManagement module' {
                 [regex]::Escape($installedLauncher)) {
                 throw 'Command shim does not target the requested installation root.'
             }
+            if (-not (Test-Path -LiteralPath $importShimPath -PathType Leaf)) {
+                throw 'Installed vm-import shim is missing.'
+            }
+            if (-not (Test-Path -LiteralPath $installedImportScript -PathType Leaf)) {
+                throw 'Canonical vm-import app script was not installed.'
+            }
+            if ((Get-Content -LiteralPath $importShimPath -Raw) -notmatch
+                [regex]::Escape($installedImportScript)) {
+                throw 'vm-import shim does not target the installed app importer.'
+            }
+
+            $importedModule = & $importShimPath -Force -PassThru
+            $expectedVocabulary = @(
+                (Test-ModuleManifest -Path $installedModuleManifest).ExportedFunctions.Keys |
+                    Sort-Object
+            )
+            $actualVocabulary = @($importedModule.ExportedFunctions.Keys | Sort-Object)
+            if (Compare-Object $expectedVocabulary $actualVocabulary) {
+                throw 'vm-import did not expose the full VolumeManagement vocabulary.'
+            }
+            $installedModulePath = Join-Path $installRoot 'VolumeManagement.psm1'
+            if (-not (Get-Module -Name VolumeManagement -All | Where-Object {
+                        $_.Path -ieq $installedModulePath
+                    })) {
+                throw 'vm-import did not retain VolumeManagement in the caller session.'
+            }
+            Remove-Module -Name VolumeManagement -Force
 
             $removed = & $uninstallerPath `
                 -InstallRoot $installRoot `
                 -CommandDirectory $commandDirectory `
                 -Confirm:$false
-            if (-not $removed.RemovedShim -or -not $removed.RemovedInstallRoot) {
+            if (-not $removed.RemovedShim -or -not $removed.RemovedImportShim -or
+                -not $removed.RemovedInstallRoot) {
                 throw 'Uninstaller did not remove the isolated Vm installation.'
             }
             if ((Test-Path -LiteralPath $installRoot) -or

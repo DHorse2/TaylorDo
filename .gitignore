@@ -406,10 +406,10 @@ FodyWeavers.xsd
 *.sln.iml
 
 # Local proprietary-work exclusions (2026-10-10)
-/runs/
+/.bu/
+/.user/
 /.codex-remote-attachments/
-/.codex/sessions/
-/.codex/threads/
+/.codex/
 [Tt]est[Rr]esults/
 *.log
 *.temp

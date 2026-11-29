@@ -43,6 +43,7 @@ Var /GLOBAL OutDirRoot
     ; 3.3 ActionVerbs, Fast (Daily) & Regular Optimize
 !define PRODUCT_VERSION "4.0.1.0"
 !define PRODUCT_PUBLISHER "David G Horsman"
+!define MYDEFRAG_TAYLORDO_OWNER_MARKER ".taylordo-mydefrag-owner"
 ; TaylorDo installation folder.
 Var /GLOBAL TaylorDoDir
 
@@ -491,6 +492,20 @@ myDefragInstall:
     Pop $0
     DetailPrint "MyDefrag exit code: $0"
 
+    ${If} $0 == 0
+        ; TaylorDo owns only installations for which it creates this empty marker.
+        ClearErrors
+        FileOpen $1 "$ProductAppInstallDir\${MYDEFRAG_TAYLORDO_OWNER_MARKER}" w
+        ${If} ${Errors}
+            DetailPrint "Warning: Could not record TaylorDo ownership of the MyDefrag installation."
+        ${Else}
+            FileClose $1
+            DetailPrint "Recorded TaylorDo ownership of the MyDefrag installation."
+        ${EndIf}
+    ${Else}
+        DetailPrint "MyDefrag install did not succeed; ownership was not recorded."
+    ${EndIf}
+
     ; nsExec::ExecToLog 'cmd /c ""$INSTDIR\MyDefrag-v4.3.1.exe" /dir="$ProductAppInstallDir" /SAVEINF="$ProductAppInstallDir\MyDefrag.InfInfo""'
     ; nsExec::ExecToLog 'cmd /c ""$INSTDIR\MyDefrag-v4.3.1.exe" /DIR=$\"$ProductAppInstallDir$\""'
     ; nsExec::ExecToLog 'cmd /c ""$INSTDIR\MyDefrag-v4.3.1.exe" /silent /dir="$ProductAppInstallDir" /SAVEINF="$ProductAppInstallDir\MyDefrag.InfInfo""'
@@ -874,6 +889,10 @@ unMyDefrag:
 
     DetailPrint "MyDefrag path: $0"
 
+    ; Unmarked installations are external or predate ownership tracking; preserve them.
+    IfFileExists "$0\${MYDEFRAG_TAYLORDO_OWNER_MARKER}" 0 unMyDefragPreserved
+    DetailPrint "TaylorDo ownership marker found. MyDefrag will be removed."
+
     IfFileExists "$0\unins000.exe" 0 unMyDefragCleanup
 
     DetailPrint "Found MyDefrag uninstaller"
@@ -909,6 +928,11 @@ unMyDefragCleanup:
 
     Delete /REBOOTOK "$0\*.*"
     RMDir /r /REBOOTOK "$0"
+    Goto unMyDefragEnd
+
+unMyDefragPreserved:
+
+    DetailPrint "No TaylorDo ownership marker was found. Preserving the independently installed MyDefrag runtime."
 
 unMyDefragEnd:
 

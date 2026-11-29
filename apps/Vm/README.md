@@ -25,19 +25,21 @@ or import it directly:
 Import-Module .\VolumeManagement\VolumeManagement.psd1 -Force
 ```
 
-## Install the command
+## Install the commands
 
-Install `Start-Backup` for the current Windows user:
+Install `Start-Backup` and `vm-import` for the current Windows user:
 
 ```powershell
 .\Install-VolumeManagementCommands.ps1
 ```
 
-The installer copies the command and module below
-`%LOCALAPPDATA%\TaylorDo\Vm` and puts the command shim in
-`%LOCALAPPDATA%\TaylorDo\bin`. It adds the command directory to the user
-`PATH`; open a new terminal after the first installation. Re-running the
-installer updates the installed command.
+The app-owned `vm-import.ps1` sits beside `VolumeManagement.psd1` and resolves
+the module from that location. The installer copies the command and module below
+`%LOCALAPPDATA%\TaylorDo\Vm` and puts the `Start-Backup` and `vm-import`
+command shims in `%LOCALAPPDATA%\TaylorDo\bin`; the `vm-import` shim delegates
+to the app-owned importer and contains no module path of its own. The installer
+adds the command directory to the user `PATH`; open a new terminal after the
+first installation. Re-running the installer updates the installed commands.
 
 Choose **Custom** in the TaylorDo setup program to select the optional
 **Volume Management (Vm)** component.
@@ -48,6 +50,17 @@ Verify it from any directory:
 Get-Command Start-Backup
 Start-Backup --help
 ```
+
+Import the full Volume Management PowerShell vocabulary into the current
+session:
+
+```powershell
+vm-import
+Get-Command -Module VolumeManagement
+```
+
+Use `vm-import -Force` to reload an existing import or add `-PassThru` to
+return the imported module object.
 
 ## Configure a backup
 
