@@ -376,9 +376,18 @@ Function .onInit
     StrCpy $ScriptTimeStamp $ScriptNow
     StrCpy $ScriptState "Edit"
     StrCpy $LogHandleOpen 0
-    ReadRegStr $INSTDIR HKLM "Software\${PRODUCT_NAME}" "Install_Dir"
-    ${If} $INSTDIR == ""
-        StrCpy $INSTDIR "$EXEDIR"
+
+    ; Match the registry view and default install directory used by TaylorDoSetupFull.
+    ${If} ${RunningX64}
+        SetRegView 64
+        StrCpy $INSTDIR "$PROGRAMFILES64\TaylorDo"
+    ${Else}
+        StrCpy $INSTDIR "$PROGRAMFILES\TaylorDo"
+    ${EndIf}
+
+    ReadRegStr $0 HKLM "Software\${PRODUCT_NAME}" "Install_Dir"
+    ${If} $0 != ""
+        StrCpy $INSTDIR "$0"
     ${EndIf}
 
     Call InitializeSettings
