@@ -7,6 +7,7 @@ function Restore-VmStorageRun {
         [Parameter(Mandatory, ValueFromPipelineByPropertyName)]
         [string] $DestinationPath,
 
+        [Parameter(ValueFromPipelineByPropertyName)]
         [switch] $Overwrite,
 
         [int] $RetryCount = 3,
@@ -17,13 +18,21 @@ function Restore-VmStorageRun {
     )
 
     process {
-        $dataPath = Join-Path (Resolve-Path -LiteralPath $RunPath).Path 'Data'
-        $logPath = Join-Path (Resolve-Path -LiteralPath $RunPath).Path ('Logs\restore-{0}.log' -f (Get-VmTimestamp))
+        $resolvedRun = (Resolve-Path -LiteralPath $RunPath).ProviderPath
+        $mappings = @(Get-VmRestoreMappings -RunPath $resolvedRun -DestinationPath $DestinationPath)
+        $description = ($mappings | ForEach-Object { "$($_.SourcePath) -> $($_.DestinationPath)" }) -join '; '
 
-        if ($PSCmdlet.ShouldProcess($DestinationPath, "Restore from $dataPath")) {
+        if (-not $PSCmdlet.ShouldProcess($DestinationPath, "Restore $description")) { return }
+
+        $logRoot = Join-Path $resolvedRun 'Logs'
+        $null = New-Item -ItemType Directory -Path $logRoot -Force
+        $timestamp = Get-VmTimestamp
+        $combinedExitCode = 0
+        foreach ($mapping in $mappings) {
+            $logPath = Join-Path $logRoot ('restore-{0}-{1}.log' -f $timestamp, $mapping.Name)
             $arguments = @(
-                $dataPath,
-                $DestinationPath,
+                $mapping.SourcePath,
+                $mapping.DestinationPath,
                 '/E',
                 '/COPY:DAT',
                 '/DCOPY:DAT',
@@ -40,14 +49,17 @@ function Restore-VmStorageRun {
             if (-not $Overwrite) {
                 $arguments += @('/XC', '/XN', '/XO')
             }
+            if ($mapping.BacklinkPath) {
+                $arguments += @('/XF', $mapping.BacklinkPath)
+            }
 
             & robocopy.exe @arguments
             $result = Get-VmRobocopyExitMeaning -ExitCode $LASTEXITCODE
             if (-not $result.Succeeded) {
-                throw "Restore failed with exit code $($result.ExitCode): $($result.Meaning)"
+                throw "Restore of '$($mapping.Name)' failed with exit code $($result.ExitCode): $($result.Meaning) See $logPath"
             }
-
-            return $result
+            $combinedExitCode = $combinedExitCode -bor $result.ExitCode
         }
+        Get-VmRobocopyExitMeaning -ExitCode $combinedExitCode
     }
 }

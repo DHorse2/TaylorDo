@@ -13,6 +13,7 @@ function Get-VmSourceUsedBytes {
         [Parameter(Mandatory)][string] $Path,
         [string[]] $ExcludeDirectories = @(),
         [string[]] $ExcludeFiles = @(),
+        [string] $ExcludeRootEntry,
         [switch] $RootOnly
     )
 
@@ -25,6 +26,7 @@ function Get-VmSourceUsedBytes {
     $excludedPaths = @($ExcludeDirectories | ForEach-Object {
         [IO.Path]::GetFullPath([string]$_).TrimEnd('\')
     })
+    $excludedRootPath = if ($ExcludeRootEntry) { Join-Path $fullPath $ExcludeRootEntry }
     [int64]$totalBytes = 0
     $getChildItemArguments = @{
         LiteralPath = $fullPath
@@ -41,6 +43,10 @@ function Get-VmSourceUsedBytes {
             continue
         }
         $filePath = $file.FullName
+        if ($excludedRootPath -and ($filePath -eq $excludedRootPath -or
+            $filePath.StartsWith($excludedRootPath + '\', [StringComparison]::OrdinalIgnoreCase))) {
+            continue
+        }
         $isExcludedDirectory = $false
         foreach ($excludedPath in $excludedPaths) {
             if (

@@ -5,6 +5,7 @@ setlocal EnableExtensions EnableDelayedExpansion
 @Echo - Command: Defrag E Disk Volume
 @Echo ------------------------------------------------------
 @TIMEOUT /T 1 /NOBREAK >nul
+cd /d "%~dp0"
 set "VolumeType=E"
 @Echo.
 set /p "VolumeName="<"..\..\VolumeType\VolumeType!VolumeType!.txt"
@@ -38,3 +39,4 @@ START /wait "" "DefragAnyDisk.MyD"
 @Echo ------------------------------------------------------
 @Echo. end of Defrag E Disk Volume
 @TIMEOUT /T 1 /NOBREAK >nul
+cd /d "%~dp0"

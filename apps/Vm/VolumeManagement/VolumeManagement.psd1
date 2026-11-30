@@ -1,11 +1,11 @@
 @{
     RootModule        = 'VolumeManagement.psm1'
-    ModuleVersion     = '0.1.0'
+    ModuleVersion     = '0.1.1'
     GUID              = '55432d0f-7c80-45bb-8358-b34ab4fd095f'
     Author            = 'TaylorDo Project'
     CompanyName       = ''
     Copyright         = 'Provided as part of TaylorDo Vm.'
-    Description       = 'Standalone-first TaylorDo Vm management for Windows volume inventory, backup, archive, verification, retention, and restore operations.'
+    Description       = 'TaylorDo Vm commands for Windows volume, backup, archive, verification, retention, restore, and command entry-point management.'
     PowerShellVersion = '5.1'
 
     FunctionsToExport = @(
@@ -22,7 +22,11 @@
         'New-VmRestorePlan',
         'Restore-VmStorageRun',
         'Get-VmStorageCapacity',
-        'Export-VmMcpCapability'
+        'Export-VmMcpCapability',
+        'Install-VolumeManagementCommands',
+        'Start-Backup',
+        'Start-DToFBackup',
+        'Start-DToGBackup'
     )
 
     CmdletsToExport   = @()

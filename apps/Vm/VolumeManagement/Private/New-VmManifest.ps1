@@ -9,6 +9,8 @@ function New-VmManifest {
 
         [string] $RelativePrefix,
 
+        [string] $ExcludeRootFile,
+
         [switch] $Append,
 
         [ValidateSet('None', 'SHA256')]
@@ -38,6 +40,7 @@ function New-VmManifest {
         Get-ChildItem -LiteralPath $enumerationPath -File -Recurse -Force -ErrorAction Stop |
             ForEach-Object {
                 $relative = $_.FullName.Substring($enumerationPrefixLength).TrimStart('\')
+                if ($ExcludeRootFile -and $relative -eq $ExcludeRootFile) { return }
                 if (-not [string]::IsNullOrWhiteSpace($RelativePrefix)) {
                     $relative = Join-Path $RelativePrefix $relative
                 }

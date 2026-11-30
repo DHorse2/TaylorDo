@@ -27,18 +27,35 @@ Describe 'VolumeManagement module' {
             'New-VmRestorePlan',
             'Restore-VmStorageRun',
             'Get-VmStorageCapacity',
-            'Export-VmMcpCapability'
+            'Export-VmMcpCapability',
+            'Install-VolumeManagementCommands',
+            'Start-Backup',
+            'Start-DToFBackup',
+            'Start-DToGBackup'
         )
 
-        foreach ($name in $expected) {
-            if (-not (Get-Command $name -Module VolumeManagement -ErrorAction SilentlyContinue)) {
-                throw "Missing exported command: $name"
+        $manifestPath = Join-Path $PSScriptRoot '..\VolumeManagement\VolumeManagement.psd1'
+        $manifest = Test-ModuleManifest -Path $manifestPath
+        $module = Get-Module -Name VolumeManagement
+        foreach ($exports in @($manifest.ExportedFunctions, $module.ExportedFunctions)) {
+            $difference = Compare-Object $expected @($exports.Keys)
+            if ($difference) {
+                throw "Unexpected VolumeManagement exports: $($difference | Out-String)"
             }
+        }
+        $manifests = @(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot '..') `
+            -Filter 'VolumeManagement.psd1' -Recurse -File)
+        if ($manifests.Count -ne 1 -or $manifests[0].FullName -ne $manifest.Path) {
+            throw 'Expected one canonical VolumeManagement manifest.'
+        }
+        if ($manifest.Version -ne [version]'0.1.1' -or
+            $manifest.Guid -ne [guid]'55432d0f-7c80-45bb-8358-b34ab4fd095f') {
+            throw 'Unexpected VolumeManagement manifest identity.'
         }
     }
 
     It 'identifies Vm as a TaylorDo family utility' {
-        $manifestPath = Join-Path $PSScriptRoot '..\VolumeManagement.psd1'
+        $manifestPath = Join-Path $PSScriptRoot '..\VolumeManagement\VolumeManagement.psd1'
         $manifest = Test-ModuleManifest -Path $manifestPath
         if ($manifest.Author -ne 'TaylorDo Project') {
             throw "Unexpected module author: $($manifest.Author)"
@@ -353,7 +370,7 @@ Describe 'VolumeManagement module' {
     }
 
     It 'exposes Force on the D-to-F launcher for clean restarts' {
-        $path = Join-Path $PSScriptRoot '..\Start-D-to-F-Backup.ps1'
+        $path = Join-Path $PSScriptRoot '..\VolumeManagement\Start-D-to-F-Backup.ps1'
         $script = Get-Content -LiteralPath $path -Raw
 
         if ($script -notmatch '\[switch\]\s+\$Force') {
@@ -365,9 +382,9 @@ Describe 'VolumeManagement module' {
     }
 
     It 'exposes Resume without advancing the numbered payload' {
-        $launcherPath = Join-Path $PSScriptRoot '..\Start-Backup.ps1'
+        $launcherPath = Join-Path $PSScriptRoot '..\VolumeManagement\Start-Backup.ps1'
         $launcher = Get-Content -LiteralPath $launcherPath -Raw
-        $wrapperPath = Join-Path $PSScriptRoot '..\Start-D-to-F-Backup.ps1'
+        $wrapperPath = Join-Path $PSScriptRoot '..\VolumeManagement\Start-D-to-F-Backup.ps1'
         $wrapper = Get-Content -LiteralPath $wrapperPath -Raw
         $runCorePath = Join-Path $PSScriptRoot '..\VolumeManagement\Private\Invoke-VmRunCore.ps1'
         $runCore = Get-Content -LiteralPath $runCorePath -Raw
@@ -805,7 +822,7 @@ Describe 'VolumeManagement module' {
     }
 
     It 'provides a default-driven Start-Backup command surface' {
-        $scriptPath = Join-Path $PSScriptRoot '..\Start-Backup.ps1'
+        $scriptPath = Join-Path $PSScriptRoot '..\VolumeManagement\Start-Backup.ps1'
         $launcherPath = Join-Path $PSScriptRoot '..\Start-Backup.cmd'
         $script = Get-Content -LiteralPath $scriptPath -Raw
 
@@ -863,7 +880,7 @@ Describe 'VolumeManagement module' {
     }
 
     It 'supports explicit Robocopy thread counts including MT16 syntax' {
-        $scriptPath = Join-Path $PSScriptRoot '..\Start-Backup.ps1'
+        $scriptPath = Join-Path $PSScriptRoot '..\VolumeManagement\Start-Backup.ps1'
         $script = Get-Content -LiteralPath $scriptPath -Raw
         if ($script -notmatch "\^-MT\(\?<ThreadCount>") {
             throw 'Start-Backup should recognize compact -MT16 syntax.'
@@ -880,9 +897,9 @@ Describe 'VolumeManagement module' {
     }
 
     It 'provides a user-level command installer' {
-        $installerPath = Join-Path $PSScriptRoot '..\Install-VolumeManagementCommands.ps1'
+        $installerPath = Join-Path $PSScriptRoot '..\VolumeManagement\Install-VolumeManagementCommands.ps1'
         $installer = Get-Content -LiteralPath $installerPath -Raw
-        $appImporterPath = Join-Path $PSScriptRoot '..\vm-import.ps1'
+        $appImporterPath = Join-Path $PSScriptRoot '..\VolumeManagement\vm-import.ps1'
         $appImporter = Get-Content -LiteralPath $appImporterPath -Raw
 
         if ($installer -notmatch "SetEnvironmentVariable\('Path'.*'User'\)") {
@@ -897,8 +914,8 @@ Describe 'VolumeManagement module' {
         if ($installer -notmatch 'installedImportPath') {
             throw 'vm-import shim should delegate to the installed app importer.'
         }
-        if (-not $appImporter.Contains("Join-Path `$PSScriptRoot 'VolumeManagement.psd1'")) {
-            throw 'The app importer should resolve the adjacent VolumeManagement module.'
+        if (-not $appImporter.Contains("Join-Path `$PSScriptRoot 'VolumeManagement\VolumeManagement.psd1'")) {
+            throw 'The installed importer should resolve the canonical VolumeManagement module.'
         }
         if ($appImporter -notmatch 'Import-Module @importParameters') {
             throw 'The app importer should load the VolumeManagement module.'
@@ -934,7 +951,7 @@ Describe 'VolumeManagement module' {
             $importShimPath = Join-Path $commandDirectory 'vm-import.ps1'
             $installedLauncher = Join-Path $installRoot 'Start-Backup.ps1'
             $installedImportScript = Join-Path $installRoot 'vm-import.ps1'
-            $installedModuleManifest = Join-Path $installRoot 'VolumeManagement.psd1'
+            $installedModuleManifest = Join-Path $installRoot 'VolumeManagement\VolumeManagement.psd1'
             if (-not (Test-Path -LiteralPath $installedLauncher -PathType Leaf)) {
                 throw 'Installed Start-Backup launcher is missing.'
             }
@@ -962,7 +979,10 @@ Describe 'VolumeManagement module' {
             if (Compare-Object $expectedVocabulary $actualVocabulary) {
                 throw 'vm-import did not expose the full VolumeManagement vocabulary.'
             }
-            $installedModulePath = Join-Path $installRoot 'VolumeManagement.psm1'
+            $installedModulePath = Join-Path $installRoot 'VolumeManagement\VolumeManagement.psm1'
+            if (Test-Path -LiteralPath (Join-Path $installRoot 'VolumeManagement.psd1')) {
+                throw 'Installation introduced a duplicate VolumeManagement manifest.'
+            }
             if (-not (Get-Module -Name VolumeManagement -All | Where-Object {
                         $_.Path -ieq $installedModulePath
                     })) {

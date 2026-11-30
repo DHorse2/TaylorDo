@@ -10,19 +10,16 @@ function New-VmRestorePlan {
         [switch] $Overwrite
     )
 
-    $resolvedRun = (Resolve-Path -LiteralPath $RunPath).Path
-    $dataPath = Join-Path $resolvedRun 'Data'
-
-    if (-not (Test-Path -LiteralPath $dataPath -PathType Container)) {
-        throw "Run data directory not found: $dataPath"
-    }
+    $resolvedRun = (Resolve-Path -LiteralPath $RunPath).ProviderPath
+    $mappings = @(Get-VmRestoreMappings -RunPath $resolvedRun -DestinationPath $DestinationPath)
 
     [pscustomobject]@{
         PSTypeName      = 'VolumeManagement.RestorePlan'
         RunPath         = $resolvedRun
-        SourceDataPath  = $dataPath
-        DestinationPath = $DestinationPath
+        SourceDataPath  = Join-Path $resolvedRun 'Data'
+        DestinationPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($DestinationPath)
         Overwrite       = [bool]$Overwrite
+        Payloads        = $mappings
         Created         = Get-Date
         Command         = 'Restore-VmStorageRun'
     }

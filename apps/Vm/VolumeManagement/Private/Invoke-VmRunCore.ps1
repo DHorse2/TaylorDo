@@ -23,6 +23,18 @@ function Invoke-VmRunCore {
         throw 'Force and Resume cannot be used together.'
     }
 
+    $configuredPayloadRoot = if ($Configuration.PayloadRoot) { $Configuration.PayloadRoot } else { $Configuration.StoreRoot }
+    $payloadRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath([string]$configuredPayloadRoot)
+    $sourceNames = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    $destinationNames = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($source in $Configuration.Sources) {
+        $sourceName = ConvertTo-VmSafeName -Name ([string]$source.Name)
+        $destinationName = if ($source.Destination) { ConvertTo-VmSafeName -Name ([string]$source.Destination) } else { $sourceName }
+        if (-not $sourceNames.Add($sourceName) -or -not $destinationNames.Add($destinationName)) {
+            throw "Duplicate backup source or destination name: '$sourceName' -> '$destinationName'"
+        }
+    }
+
     $orchestrationLogPath = Get-VmOrchestrationLogPath -Configuration $Configuration
     $runIdentity = Get-VmRunIdentity -Configuration $Configuration
     Write-VmOrchestrationLog `
@@ -85,8 +97,11 @@ function Invoke-VmRunCore {
         Remove-Item -LiteralPath $finalPath -Recurse -Force
     }
 
-    $dataRoot = Join-Path $creatingPath 'Data'
+    $dataRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath((Join-Path $creatingPath 'Data'))
+    $finalDataRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath((Join-Path $finalPath 'Data'))
     $logRoot = Join-Path $creatingPath 'Logs'
+    $backlinkName = '$Back.lnk'
+    $legacyResume = $false
 
     if ($Resume) {
         $metadataPath = Join-Path $creatingPath 'Run.json'
@@ -94,6 +109,7 @@ function Invoke-VmRunCore {
             throw "The incomplete run has no restart metadata: $metadataPath"
         }
         $metadata = Get-Content -LiteralPath $metadataPath -Raw | ConvertFrom-Json
+        $legacyResume = $metadata.schemaVersion -eq 1
         $metadata.status = 'Copying'
         $metadata.completed = $null
         if ($metadata.PSObject.Properties['processId']) {
@@ -108,7 +124,8 @@ function Invoke-VmRunCore {
     else {
         $null = New-Item -ItemType Directory -Path $creatingPath -Force
         $metadata = [ordered]@{
-            schemaVersion = 1
+            schemaVersion = 2
+            payloadRoot   = $payloadRoot
             runId         = [guid]::NewGuid().ToString()
             processId     = $PID
             runType       = $RunType
@@ -134,12 +151,22 @@ function Invoke-VmRunCore {
         -Message "Run selected type=$RunType originalDate='$($Date.ToString('o'))' creatingPath='$creatingPath'"
 
     try {
+        if ($legacyResume) {
+            foreach ($sourceMetadata in $metadata.sources) {
+                $legacyBacklinkPath = Join-Path ([string]$sourceMetadata.payload) $backlinkName
+                if (Get-Item -LiteralPath $legacyBacklinkPath -Force -ErrorAction SilentlyContinue) {
+                    throw "Legacy payload already contains the reserved shortcut name: $legacyBacklinkPath"
+                }
+            }
+        }
+
         [int64]$volumeUsedBytes = 0
         foreach ($configuredSource in $Configuration.Sources) {
             $sourceSizeArguments = @{
                 Path               = [string]$configuredSource.Path
                 ExcludeDirectories = @($configuredSource.ExcludeDirectories)
                 ExcludeFiles       = @($configuredSource.ExcludeFiles)
+                ExcludeRootEntry   = $backlinkName
             }
             $volumeUsedBytes += Get-VmSourceUsedBytes @sourceSizeArguments
         }
@@ -196,7 +223,7 @@ function Invoke-VmRunCore {
                 $sourceName
             }
 
-            $destination = Join-Path $dataRoot $destinationName
+            $sourceBacklinkPath = Join-Path $sourcePath $backlinkName
             $logPath = Join-Path $logRoot "$sourceName.robocopy.log"
             $sourceMetadata = @($metadata.sources | Where-Object { $_.name -eq $sourceName }) | Select-Object -First 1
 
@@ -205,12 +232,7 @@ function Invoke-VmRunCore {
                 if (-not (Test-Path -LiteralPath $payloadPath -PathType Container)) {
                     throw "The payload recorded for resume is missing: $payloadPath"
                 }
-                $payloadRoot = if ($Configuration.PayloadRoot) {
-                    [string]$Configuration.PayloadRoot
-                } else {
-                    [string]$Configuration.StoreRoot
-                }
-                $expectedPayloadParent = [IO.Path]::GetFullPath($payloadRoot).TrimEnd('\')
+                $expectedPayloadParent = $payloadRoot.TrimEnd('\')
                 $actualPayloadPath = [IO.Path]::GetFullPath($payloadPath)
                 if (
                     [IO.Path]::GetDirectoryName($actualPayloadPath).TrimEnd('\') -ne $expectedPayloadParent -or
@@ -219,6 +241,9 @@ function Invoke-VmRunCore {
                     throw "Refusing to resume an unexpected payload path: $actualPayloadPath"
                 }
                 $payload = Get-Item -LiteralPath $payloadPath -Force
+                if ($payload.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+                    throw "Refusing to resume through a reparse point: $payloadPath"
+                }
                 Write-Host "Reusing numbered payload $($payload.FullName)"
             }
             else {
@@ -246,18 +271,12 @@ function Invoke-VmRunCore {
                 -RunId ([string]$metadata.runId) `
                 -Sources @($metadata.sources)
 
-            if (-not (Test-Path -LiteralPath $destination)) {
-                $null = New-Item `
-                    -ItemType Junction `
-                    -Path $destination `
-                    -Target $payload.FullName
-            }
-
             $excludedDirectoryPaths = @($source.ExcludeDirectories | ForEach-Object {
                 [IO.Path]::GetFullPath([string]$_).TrimEnd('\')
             })
             $rootDirectories = @(Get-ChildItem -LiteralPath $sourcePath -Directory -Force | Where-Object {
                 -not ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -and
+                $_.Name -ne $backlinkName -and
                 $excludedDirectoryPaths -notcontains $_.FullName.TrimEnd('\')
             } | Sort-Object Name)
             $totalRootJobs = $rootDirectories.Count + 1
@@ -282,12 +301,14 @@ function Invoke-VmRunCore {
                 Path               = $sourcePath
                 ExcludeDirectories = @($source.ExcludeDirectories)
                 ExcludeFiles       = @($source.ExcludeFiles)
+                ExcludeRootEntry   = $backlinkName
                 RootOnly           = $true
             }
             [int64]$rootExpectedBytes = Get-VmSourceUsedBytes @rootSizeArguments
             $rootExistingSizeArguments = @{
                 Path         = $payload.FullName
                 ExcludeFiles = @($source.ExcludeFiles)
+                ExcludeRootEntry = $backlinkName
                 RootOnly     = $true
             }
             [int64]$rootExistingBytes = Get-VmSourceUsedBytes @rootExistingSizeArguments
@@ -325,8 +346,8 @@ function Invoke-VmRunCore {
                     -Source $sourcePath `
                     -Destination $payload.FullName `
                     -LogPath $logPath `
-                    -ExcludeDirectories @($source.ExcludeDirectories) `
-                    -ExcludeFiles @($source.ExcludeFiles) `
+                    -ExcludeDirectories (@($source.ExcludeDirectories) + $sourceBacklinkPath) `
+                    -ExcludeFiles (@($source.ExcludeFiles) + $sourceBacklinkPath) `
                     -RetryCount ([int]$Configuration.Copy.RetryCount) `
                     -WaitSeconds ([int]$Configuration.Copy.WaitSeconds) `
                     -ThreadCount ([int]$Configuration.Copy.ThreadCount) `
@@ -529,6 +550,7 @@ function Invoke-VmRunCore {
                     -DataPath ([string]$sourceMetadata.payload) `
                     -ManifestPath $manifestTempPath `
                     -RelativePrefix ([string]$sourceMetadata.destination) `
+                    -ExcludeRootFile $backlinkName `
                     -Append:$appendManifest `
                     -HashAlgorithm $hashAlgorithm
                 $appendManifest = $true
@@ -544,6 +566,24 @@ function Invoke-VmRunCore {
             }
         }
         Write-VmOrchestrationLog -Path $orchestrationLogPath -RunId ([string]$metadata.runId) -Message "Verification completed manifest='$manifestPath'"
+
+        foreach ($sourceMetadata in $metadata.sources) {
+            $payloadPath = [string]$sourceMetadata.payload
+            $dataEntry = Join-Path $dataRoot ([string]$sourceMetadata.destination)
+            Set-VmFolderShortcut -Path "$dataEntry.lnk" -TargetPath $payloadPath
+            if ($legacyResume) {
+                Remove-VmLegacyPayloadJunction -Path $dataEntry -PayloadPath $payloadPath
+            }
+        }
+        if ($legacyResume) {
+            $metadata.schemaVersion = 2
+            $metadata | Add-Member -NotePropertyName payloadRoot -NotePropertyValue $payloadRoot -Force
+            Write-VmJsonFile -InputObject $metadata -Path $metadataPath
+        }
+        foreach ($sourceMetadata in $metadata.sources) {
+            $backlinkPath = Join-Path ([string]$sourceMetadata.payload) $backlinkName
+            Set-VmFolderShortcut -Path $backlinkPath -TargetPath $finalDataRoot
+        }
 
         $metadata.status = 'Complete'
         $metadata.completed = (Get-Date).ToString('o')

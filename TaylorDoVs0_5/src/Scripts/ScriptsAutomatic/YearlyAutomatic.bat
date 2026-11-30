@@ -4,6 +4,7 @@
 @Echo - Command: YearlyAutomatic Defrag Yearly Disk(s) Automatic
 @Echo ------------------------------------------------------
 @TIMEOUT /T 1 /NOBREAK >nul
+cd /d "%~dp0"
 @Echo ------------------------------------------------------
 @Echo. starting Defrag Yearly Disk(s) Automatic
 @Echo.
@@ -13,3 +14,4 @@ call "..\ScriptsYearly\AllYearly.bat"
 @Echo ------------------------------------------------------
 @Echo. end of YearlyAutomatic Defrag Yearly Disk(s) Automatic
 @TIMEOUT /T 1 /NOBREAK >nul
+cd /d "%~dp0"

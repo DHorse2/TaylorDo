@@ -7,16 +7,4 @@ param(
     [switch] $Resume
 )
 
-Set-StrictMode -Version Latest
-$ErrorActionPreference = 'Stop'
-
-$launcherPath = Join-Path $VolumeManagementRoot 'Start-Backup.ps1'
-$arguments = @('D:', 'F:', '--run-type', $RunType)
-if ($Force) {
-    $arguments += '--force'
-}
-if ($Resume) {
-    $arguments += '--resume'
-}
-
-& $launcherPath @arguments
+& (Join-Path $PSScriptRoot 'VolumeManagement\Start-D-to-F-Backup.ps1') @PSBoundParameters

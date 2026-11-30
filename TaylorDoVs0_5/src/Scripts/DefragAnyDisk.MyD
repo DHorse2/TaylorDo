@@ -19,4 +19,4 @@ SetVariable(RunStepDescription,		"Any Vol Monthly")
 SetVariable(SkipBlockFiles,"!SkipBlockFilesMonth!")
 SetVariable(SkipBlockBytes,"!SkipBlockBytesMonth!")
 
-!include "..\Defrag\DefragAnyVolume.MyDc"!
+!include "..\Defrag\DefragAnyVolume.MyD"!
